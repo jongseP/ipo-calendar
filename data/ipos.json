@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T03:38:48+09:00",
+ "updated": "2026-12-01T06:53:48+09:00",
  "ipos": {
   "2355": {
    "no": 2355,
@@ -203,7 +203,7 @@
    "sub_start": "2026-12-02",
    "sub_end": "2026-12-03",
    "listing": null,
-   "price_final": null,
+   "price_final": 2000,
    "price_band": [
     2000,
     2000
@@ -214,8 +214,8 @@
    "min_shares": null,
    "margin_rate": 1.0,
    "progress": "공모주",
-   "inst_rate": null,
-   "lockup_pct": null,
+   "inst_rate": 1150.14,
+   "lockup_pct": 0.0,
    "retail_rate": null,
    "float_pct": null,
    "status": "active",
@@ -226,8 +226,8 @@
    "name": "엔키화이트햇",
    "sub_start": "2026-12-01",
    "sub_end": "2026-12-02",
-   "listing": null,
-   "price_final": null,
+   "listing": "2026-12-11",
+   "price_final": 16500,
    "price_band": [
     13000,
     16500
@@ -238,8 +238,8 @@
    "min_shares": null,
    "margin_rate": 0.5,
    "progress": "공모주",
-   "inst_rate": null,
-   "lockup_pct": null,
+   "inst_rate": 933.57,
+   "lockup_pct": 1.78,
    "retail_rate": null,
    "float_pct": 37.95,
    "status": "active",
@@ -422,7 +422,7 @@
    ],
    "min_shares": null,
    "margin_rate": 0.5,
-   "progress": "공모주",
+   "progress": "신규상장",
    "inst_rate": 173.42,
    "lockup_pct": 0.57,
    "retail_rate": 0.49,
