@@ -13,10 +13,14 @@ OUT = Path(__file__).resolve().parent / "data" / "ipos.json"
 KST = timezone(timedelta(hours=9))
 TRACKED = ("sub_start", "sub_end", "listing", "price_final")
 LIST_URL = "https://www.38.co.kr/html/fund/index.htm?o=k"
+# 기본 목록이 잘려 내려올 때 쓰는 예비 목록. 진행 중인 종목 일부가 빠질 수 있어서
+# 이걸로만 읽은 날은 '목록에 없음 = 취소 의심' 판정을 하지 않는다.
+FALLBACK_URL = "https://www.38.co.kr/html/fund/ipo.htm?o=kk"
+RETRIES = 3
 DETAIL_URL = "https://www.38.co.kr/html/fund/?o=v&no={no}"
 
 
-def fetch(url):
+def fetch_once(url):
     # 38.co.kr은 오래된 암호 방식이라 OpenSSL 3 기본(SECLEVEL 2)에서 handshake failure가 난다.
     # 공개 일정을 읽기만 하므로 이 요청에서만 보안 수준을 1로 낮춘다.
     ctx = ssl.create_default_context()
@@ -24,6 +28,40 @@ def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=30, context=ctx) as r:
         return r.read().decode("euc-kr", errors="replace")
+
+
+def fetch(url, tries=RETRIES, wait=3):
+    """접속 오류(끊김·시간 초과)만 몇 번 다시 시도한다. 내용 문제는 여기서 다루지 않는다."""
+    for i in range(tries):
+        try:
+            return fetch_once(url)
+        except OSError as e:  # URLError, ConnectionResetError, TimeoutError 모두 OSError
+            if i == tries - 1:
+                raise
+            print(f"접속 실패 {i + 1}/{tries}: {e!r} — {wait}초 뒤 다시", file=sys.stderr)
+            time.sleep(wait)
+
+
+def complete(html):
+    """서버 오류로 페이지가 중간에 잘리면 </html>이 없다(2026-11-30, 38 목록 페이지)."""
+    return "</html>" in html[-2000:].lower()
+
+
+def read_list(fetch, pause):
+    """(rows, partial). 기본 목록이 잘렸거나 0건이면 한 번 더 받아 보고, 그래도 안 되면
+    예비 목록을 합쳐 쓴다. 이때 partial=True."""
+    for i in range(2):
+        html = fetch(LIST_URL)
+        rows = parse_list(html)
+        if complete(html) and rows:
+            return rows, False
+        print(f"기본 목록 이상(잘림={not complete(html)}, {len(rows)}건) {i + 1}/2", file=sys.stderr)
+        if i == 0:
+            time.sleep(pause * 5)
+    seen = {r["no"] for r in rows}
+    extra = [r for r in parse_list(fetch(FALLBACK_URL)) if r["no"] not in seen]
+    print(f"예비 목록 사용: 기본 {len(rows)}건 + 예비 {len(extra)}건", file=sys.stderr)
+    return rows + extra, True
 
 
 def period(text):
@@ -122,7 +160,8 @@ def float_pct(t):
 
 
 def merge(old, fresh, listed, today, now):
-    """fresh: 이번에 상세를 읽은 종목들. listed: 목록에 있던 번호 전체."""
+    """fresh: 이번에 상세를 읽은 종목들. listed: 목록에 있던 번호 전체.
+    listed가 None이면 목록이 불완전한 날이라 취소 의심 판정을 건너뛴다(기존 상태 유지)."""
     ipos = {k: {**v, "changes": list(v.get("changes", []))} for k, v in old.get("ipos", {}).items()}
     for new in fresh:
         key = str(new["no"])
@@ -133,6 +172,8 @@ def merge(old, fresh, listed, today, now):
                         for f in TRACKED if prev.get(f) is not None and prev.get(f) != new[f]]  # 미정→확정은 정정 아님
         ipos[key] = {**new, "status": "active", "changes": changes}
     for key, v in ipos.items():
+        if listed is None:
+            break
         if int(key) not in listed and v["sub_end"] and v["sub_end"] >= today:
             v["status"] = "cancel_suspect"
     return {"updated": now, "ipos": ipos}
@@ -143,7 +184,7 @@ def main(fetch=fetch, today=None, pause=1):
     today = today or now.date().isoformat()
     since = (date.fromisoformat(today) - timedelta(days=60)).isoformat()
     try:
-        rows = parse_list(fetch(LIST_URL))
+        rows, partial = read_list(fetch, pause)
         if not rows:
             raise ValueError("목록 0건")
         fresh = []
@@ -159,7 +200,8 @@ def main(fetch=fetch, today=None, pause=1):
         print(f"수집 실패: {e!r} — ipos.json을 그대로 둔다", file=sys.stderr)
         return 1
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"ipos": {}}
-    data = merge(old, fresh, {r["no"] for r in rows}, today, now.isoformat(timespec="seconds"))
+    listed = None if partial else {r["no"] for r in rows}
+    data = merge(old, fresh, listed, today, now.isoformat(timespec="seconds"))
     if data["ipos"] == old.get("ipos"):
         print("변경 없음")
         return 0

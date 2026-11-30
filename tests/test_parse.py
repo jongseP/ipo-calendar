@@ -126,3 +126,63 @@ assert fetch_ipos.main(fetch=pages_blank, today="2026-11-12", pause=0) == 0
 k = json.loads(tmp.read_text(encoding="utf-8"))["ipos"]["2355"]
 assert (k["sub_start"], k["sub_end"]) == ("2026-12-14", "2026-12-15"), k
 print("ok3")
+
+
+# ---- 기본 목록이 잘려 올 때(2026-11-30): 예비 목록으로 읽고, 취소 의심은 판정하지 않는다 ----
+full = read("list.html")
+cut = full[:full.find("o=v&amp;no=")]                        # 첫 종목 전에서 잘린 페이지
+assert fetch_ipos.complete(full) and not fetch_ipos.complete(cut)
+calls = []
+
+
+def pages_cut(url):
+    calls.append(url)
+    if url == fetch_ipos.LIST_URL:
+        return cut
+    if url == fetch_ipos.FALLBACK_URL:
+        return read("list_kk.html")
+    return read("detail_2355.html")
+
+
+tmp = Path(tempfile.mkdtemp()) / "ipos.json"
+tmp.write_text(json.dumps({"updated": "x", "ipos": {
+    "2350": item(2350, "2026-11-27", "2026-11-30", name="에이엔에이치스트럭쳐", status="active", changes=[])}},
+    ensure_ascii=False), encoding="utf-8")
+fetch_ipos.OUT = tmp
+assert fetch_ipos.main(fetch=pages_cut, today="2026-11-30", pause=0) == 0
+data = json.loads(tmp.read_text(encoding="utf-8"))["ipos"]
+assert calls.count(fetch_ipos.LIST_URL) == 2 and fetch_ipos.FALLBACK_URL in calls, calls
+assert data["2355"]["status"] == "active", data["2355"]
+assert data["2350"]["status"] == "active", data["2350"]     # 예비 목록에 없어도 '취소?'로 만들지 않음
+
+# 기본 목록이 한 번만 잘리고 다시 받으면 멀쩡할 때는 예비 목록을 쓰지 않는다
+calls.clear()
+seq = iter([cut, full])
+tmp = Path(tempfile.mkdtemp()) / "ipos.json"
+fetch_ipos.OUT = tmp
+rc = fetch_ipos.main(fetch=lambda u: (calls.append(u), next(seq) if u == fetch_ipos.LIST_URL else pages(u))[1],
+                     today="2026-11-12", pause=0)
+assert rc == 0 and fetch_ipos.FALLBACK_URL not in calls, calls
+
+# 접속 오류는 다시 시도하고, 끝내 안 되면 오류를 낸다
+n = {"c": 0}
+orig = fetch_ipos.fetch_once
+
+
+def flaky(url):
+    n["c"] += 1
+    if n["c"] < 3:
+        raise ConnectionResetError("reset")
+    return "ok"
+
+
+fetch_ipos.fetch_once = flaky
+assert fetch_ipos.fetch("u", wait=0) == "ok" and n["c"] == 3
+n["c"] = -10
+try:
+    fetch_ipos.fetch("u", wait=0)
+    raise AssertionError("should raise")
+except ConnectionResetError:
+    pass
+fetch_ipos.fetch_once = orig
+print("ok4")
