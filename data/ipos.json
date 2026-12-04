@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T06:18:16+09:00",
+ "updated": "2026-12-04T19:53:28+09:00",
  "ipos": {
   "2355": {
    "no": 2355,
@@ -194,7 +194,7 @@
    "lockup_pct": null,
    "retail_rate": null,
    "float_pct": null,
-   "status": "active",
+   "status": "cancel_suspect",
    "changes": []
   },
   "2354": {
@@ -202,7 +202,7 @@
    "name": "우리투자스팩1호",
    "sub_start": "2026-12-02",
    "sub_end": "2026-12-03",
-   "listing": null,
+   "listing": "2026-12-14",
    "price_final": 2000,
    "price_band": [
     2000,
