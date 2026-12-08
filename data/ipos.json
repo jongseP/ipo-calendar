@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T16:23:04+09:00",
+ "updated": "2026-12-09T06:05:08+09:00",
  "ipos": {
   "2355": {
    "no": 2355,
@@ -129,8 +129,8 @@
    "name": "다비오",
    "sub_start": "2026-12-09",
    "sub_end": "2026-12-10",
-   "listing": null,
-   "price_final": null,
+   "listing": "2026-12-18",
+   "price_final": 10000,
    "price_band": [
     12300,
     16600
@@ -141,8 +141,8 @@
    "min_shares": null,
    "margin_rate": 0.5,
    "progress": "공모주",
-   "inst_rate": null,
-   "lockup_pct": null,
+   "inst_rate": 74.28,
+   "lockup_pct": 0.0,
    "retail_rate": null,
    "float_pct": 38.88,
    "status": "active",
