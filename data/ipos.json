@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T15:20:31+09:00",
+ "updated": "2026-12-11T02:36:29+09:00",
  "ipos": {
   "2355": {
    "no": 2355,
@@ -30,8 +30,8 @@
    "name": "데스틴파워",
    "sub_start": "2026-12-11",
    "sub_end": "2026-12-14",
-   "listing": null,
-   "price_final": null,
+   "listing": "2026-12-22",
+   "price_final": 6000,
    "price_band": [
     8000,
     11000
@@ -42,8 +42,8 @@
    "min_shares": null,
    "margin_rate": 0.5,
    "progress": "공모주",
-   "inst_rate": null,
-   "lockup_pct": null,
+   "inst_rate": 217.02,
+   "lockup_pct": 1.85,
    "retail_rate": null,
    "float_pct": 40.12,
    "status": "active",
@@ -143,7 +143,7 @@
    "progress": "공모주",
    "inst_rate": 74.28,
    "lockup_pct": 0.0,
-   "retail_rate": null,
+   "retail_rate": 5.22,
    "float_pct": 38.88,
    "status": "active",
    "changes": []
