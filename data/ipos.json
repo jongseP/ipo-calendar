@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T02:36:29+09:00",
+ "updated": "2026-12-11T20:21:21+09:00",
  "ipos": {
   "2355": {
    "no": 2355,
@@ -22,7 +22,7 @@
    "lockup_pct": null,
    "retail_rate": null,
    "float_pct": null,
-   "status": "active",
+   "status": "cancel_suspect",
    "changes": []
   },
   "2356": {
@@ -119,7 +119,7 @@
    "progress": "공모주",
    "inst_rate": 83.81,
    "lockup_pct": 0.08,
-   "retail_rate": null,
+   "retail_rate": 1.6,
    "float_pct": null,
    "status": "active",
    "changes": []
@@ -237,7 +237,7 @@
    ],
    "min_shares": null,
    "margin_rate": 0.5,
-   "progress": "공모주",
+   "progress": "신규상장",
    "inst_rate": 933.57,
    "lockup_pct": 1.78,
    "retail_rate": 523.63,
@@ -275,7 +275,7 @@
    "sub_start": "2026-12-14",
    "sub_end": "2026-12-15",
    "listing": null,
-   "price_final": null,
+   "price_final": 8000,
    "price_band": [
     9700,
     12200
@@ -846,8 +846,8 @@
    "name": "엠디에스코리아",
    "sub_start": "2026-12-14",
    "sub_end": "2026-12-15",
-   "listing": null,
-   "price_final": null,
+   "listing": "2026-12-23",
+   "price_final": 11500,
    "price_band": [
     9500,
     11500
@@ -950,6 +950,30 @@
    "lockup_pct": null,
    "retail_rate": null,
    "float_pct": null,
+   "status": "active",
+   "changes": []
+  },
+  "2323": {
+   "no": 2323,
+   "name": "크리에이츠",
+   "sub_start": "2026-10-20",
+   "sub_end": "2026-10-21",
+   "listing": "2026-10-30",
+   "price_final": 15000,
+   "price_band": [
+    15000,
+    18000
+   ],
+   "brokers": [
+    "삼성증권"
+   ],
+   "min_shares": null,
+   "margin_rate": 0.5,
+   "progress": "신규상장",
+   "inst_rate": 240.46,
+   "lockup_pct": 0.0,
+   "retail_rate": 6.92,
+   "float_pct": 39.47,
    "status": "active",
    "changes": []
   }
