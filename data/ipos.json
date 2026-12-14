@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T20:21:21+09:00",
+ "updated": "2026-12-14T18:48:43+09:00",
  "ipos": {
   "2355": {
    "no": 2355,
@@ -213,7 +213,7 @@
    ],
    "min_shares": null,
    "margin_rate": 1.0,
-   "progress": "공모주",
+   "progress": "신규상장",
    "inst_rate": 1150.14,
    "lockup_pct": 0.0,
    "retail_rate": null,
@@ -274,7 +274,7 @@
    "name": "제논",
    "sub_start": "2026-12-14",
    "sub_end": "2026-12-15",
-   "listing": null,
+   "listing": "2026-12-24",
    "price_final": 8000,
    "price_band": [
     9700,
@@ -858,8 +858,8 @@
    "min_shares": null,
    "margin_rate": 0.5,
    "progress": "공모주",
-   "inst_rate": null,
-   "lockup_pct": null,
+   "inst_rate": 879.92,
+   "lockup_pct": 1.07,
    "retail_rate": null,
    "float_pct": 31.84,
    "status": "active",
