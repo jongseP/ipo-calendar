@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T00:54:36+09:00",
+ "updated": "2026-12-16T18:41:23+09:00",
  "ipos": {
   "2355": {
    "no": 2355,
@@ -868,13 +868,13 @@
   "2363": {
    "no": 2363,
    "name": "피지티",
-   "sub_start": "2026-12-17",
-   "sub_end": "2026-12-18",
+   "sub_start": "2027-01-26",
+   "sub_end": "2027-01-27",
    "listing": null,
    "price_final": null,
    "price_band": [
-    18000,
-    20000
+    15000,
+    18000
    ],
    "brokers": [
     "한국투자증권",
@@ -888,7 +888,20 @@
    "retail_rate": null,
    "float_pct": null,
    "status": "active",
-   "changes": []
+   "changes": [
+    {
+     "at": "2026-12-16T18:41:23+09:00",
+     "field": "sub_start",
+     "old": "2026-12-17",
+     "new": "2027-01-26"
+    },
+    {
+     "at": "2026-12-16T18:41:23+09:00",
+     "field": "sub_end",
+     "old": "2026-12-18",
+     "new": "2027-01-27"
+    }
+   ]
   },
   "2364": {
    "no": 2364,
@@ -974,6 +987,31 @@
    "lockup_pct": 0.0,
    "retail_rate": 6.92,
    "float_pct": 39.47,
+   "status": "active",
+   "changes": []
+  },
+  "2366": {
+   "no": 2366,
+   "name": "제이앤티지",
+   "sub_start": "2027-01-13",
+   "sub_end": "2027-01-14",
+   "listing": null,
+   "price_final": null,
+   "price_band": [
+    21000,
+    26000
+   ],
+   "brokers": [
+    "대신증권",
+    "NH투자증권"
+   ],
+   "min_shares": null,
+   "margin_rate": 0.5,
+   "progress": "공모주",
+   "inst_rate": null,
+   "lockup_pct": null,
+   "retail_rate": null,
+   "float_pct": null,
    "status": "active",
    "changes": []
   }
